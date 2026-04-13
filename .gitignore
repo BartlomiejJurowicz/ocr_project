@@ -1,0 +1,30 @@
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Python - pliki skompilowane i cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Środowisko wirtualne (jeśli tworzyłeś lokalnie)
+venv/
+.venv/
+env/
+
+# Dane wejściowe i wyjściowe (obrazy i wyniki tekstowe)
+# Lepiej ich nie commitować, żeby repo było lekkie
+data/input/
+data/output/
+
+# Pliki konfiguracyjne środowiska Conda/Mamba
+# Masz tam ocr-env-working.yml - jeśli chcesz go zostawić jako backup,
+# usuń poniższą linię, ale zazwyczaj wystarcza samo requirements.txt
+notebooks/
+
+# Systemowe (macOS / Windows)
+.DS_Store
+Thumbs.db
+
+# Logi i pliki tymczasowe
+*.log
