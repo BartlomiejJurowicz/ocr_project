@@ -1,9 +1,5 @@
-# Przetwarzanie obrazu
-opencv-python-headless  # Wersja bez GUI, idealna do kontenerów/serwerów
-
-# OCR
+streamlit
 pytesseract
-
-# Opcjonalnie (jeśli będziesz chciał dodać analizę emocji/NLP, o której wspominałeś)
-# transformers
-# torch
+opencv-python-headless
+textblob
+numpy

@@ -2,12 +2,13 @@
 FROM python:3.10-slim
 
 # Instalujemy zależności systemowe (Tesseract i biblioteki dla OpenCV)
+# Instalujemy zależności systemowe (Tesseract i biblioteki dla OpenCV)
 RUN apt-get update && apt-get install -y \
     tesseract-ocr \
     tesseract-ocr-eng \
-    libgl1-mesa-glx \
+    libgl1 \
     libglib2.0-0 \
-    && apt-get clean
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Ustawiamy katalog roboczy
 WORKDIR /app
@@ -26,4 +27,4 @@ RUN mkdir -p data/output
 EXPOSE 8501
 
 # Komenda startowa
-CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+CMD ["python", "-m", "streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]

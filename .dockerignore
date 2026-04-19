@@ -1,0 +1,8 @@
+.venv/
+venv/
+__pycache__/
+.git/
+data/output/*.jpg
+data/output/*.png
+data/output/*.txt
+data/output/*.json
