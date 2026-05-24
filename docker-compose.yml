@@ -6,3 +6,8 @@ services:
       - "8501:8501"
     volumes:
       - ./data/output:/app/data/output
+    environment:
+      - OLLAMA_MODEL=gemma4:26b
+      - OLLAMA_URL=http://host.docker.internal:11434/api/generate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

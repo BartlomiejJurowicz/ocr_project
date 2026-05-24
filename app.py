@@ -5,6 +5,10 @@ import json
 from pathlib import Path
 from ocr.pipeline import run_ocr
 from ocr.nlp import analyze_text_content  # Upewnij się, że masz tam funkcję z poprzedniego kroku
+from ocr.llm import explain_text_with_gemma
+
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "gemma4:26b")
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://host.docker.internal:11434/api/generate")
 
 # Konfiguracja strony
 st.set_page_config(page_title="OCR AI Pipeline", layout="wide")
@@ -99,7 +103,15 @@ if current_tasks:
                     if os.path.exists(txt_p):
                         with open(txt_p, "r", encoding="utf-8") as tf:
                             ocr_text = tf.read()
+
                         res["analysis"] = analyze_text_content(ocr_text)
+
+                        st.write("Wysyłam tekst OCR do Gemma...")
+                        res["gemma_comment"] = explain_text_with_gemma(
+                            ocr_text,
+                            model=OLLAMA_MODEL,
+                            ollama_url=OLLAMA_URL
+                        )
 
                     all_results.append(res)
                     if os.path.exists(temp_path): os.remove(temp_path)
@@ -157,6 +169,18 @@ if current_tasks:
                 m1.metric("Słowa", stats.get("word_count", 0))
                 m2.metric("Sentyment", stats.get("sentiment", "N/A"))
                 m3.metric("Score", stats.get("score", 0))
+
+                gemma_result = curr.get("gemma_comment", {})
+
+                st.markdown("---")
+                st.write("#### Komentarz Gemma")
+
+                if gemma_result.get("success"):
+                    st.info(gemma_result.get("comment", "Brak komentarza."))
+                else:
+                    st.warning(gemma_result.get("comment", "Gemma nie zwróciła odpowiedzi."))
+                    if gemma_result.get("error"):
+                        st.caption(gemma_result.get("error"))
 
                 # --- TWOJA OCENA (Skala 0-5) ---
                 st.markdown("---")
